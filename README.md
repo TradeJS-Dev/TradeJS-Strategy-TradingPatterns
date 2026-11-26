@@ -1,15 +1,21 @@
 # @tradejs/strategy-trading-patterns
 
-TradeJS strategy plugin providing `TradingPatterns` on the `15m` and `1h`
-timeframes (`INTERVAL: "15" | "60"`), with `60` as the default. Geometry is
-expressed in candles, so changing the interval changes each pattern's duration.
+TradingPatterns checks Diamond, Flag, Gartley, and HeadAndShoulders on the
+same chart. If more than one pattern signals on a candle, the configured
+priority decides which signal to use.
+
+[See examples and configuration in the TradeJS Marketplace](https://tradejs.dev/marketplace/trading-patterns).
+
+Use `INTERVAL: "15"` for 15-minute candles or `"60"` for hourly candles.
+Hourly candles are the default. A pattern that takes the same number of
+candles to form covers more time at the longer interval.
 
 ## Included patterns
 
-- `Diamond`
-- `Flag`
-- `Gartley`
-- `HeadAndShoulders`
+- [`Diamond`](https://tradejs.dev/marketplace/diamond)
+- [`Flag`](https://tradejs.dev/marketplace/flag)
+- [`Gartley`](https://tradejs.dev/marketplace/gartley)
+- [`HeadAndShoulders`](https://tradejs.dev/marketplace/head-and-shoulders)
 
 Every detector is evaluated on every candle so its replay state stays current.
 When several patterns signal on the same candle, `TRADING_PATTERNS_PRIORITY`

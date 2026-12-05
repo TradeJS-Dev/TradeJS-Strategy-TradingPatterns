@@ -1,6 +1,6 @@
 {
   "name": "@tradejs/strategy-trading-patterns",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "TradingPatterns checks Diamond, Flag, Gartley, and HeadAndShoulders on the same chart.",
   "type": "module",
   "packageManager": "yarn@4.13.0",

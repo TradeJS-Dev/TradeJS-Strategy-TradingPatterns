@@ -148,6 +148,19 @@ describe("TradingPatterns config", () => {
     ).toBe(0.5);
   });
 
+  it("keeps the child's risk budget intact before applying the composition multiplier", () => {
+    const parsed = parseTradingPatternsConfig({
+      MAX_LOSS_VALUE: 1,
+      HEADSHOULDERS_SHORT_RISK_MULTIPLIER: 0.5,
+    });
+    const child = buildChildConfig({
+      pattern: patternDefinitionByName.get("HeadAndShoulders")!,
+      config: parsed,
+    });
+    expect(child.MAX_LOSS_VALUE).toBe(1);
+    expect(child).not.toHaveProperty("HEADSHOULDERS_SHORT_RISK_MULTIPLIER");
+  });
+
   it.each([0, -0.5, 1.01, Infinity, NaN])(
     "rejects an invalid HeadAndShoulders SHORT multiplier %s",
     (multiplier) => {

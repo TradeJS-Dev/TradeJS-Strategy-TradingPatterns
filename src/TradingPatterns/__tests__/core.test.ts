@@ -34,6 +34,7 @@ const makeDefinition = ({
   enter = true,
   exit = true,
   protect = false,
+  direction = "LONG",
 }: {
   name: TradingPatternName;
   code: string;
@@ -41,6 +42,7 @@ const makeDefinition = ({
   enter?: boolean;
   exit?: boolean;
   protect?: boolean;
+  direction?: Direction;
 }): TradingPatternDefinition => {
   const defaults: StrategyConfig = {
     INTERVAL: "15",
@@ -75,12 +77,12 @@ const makeDefinition = ({
         lastTrade.markTrade(candle.timestamp);
         return strategyApi.entry({
           code: `${code}_ENTRY`,
-          direction: "LONG",
+          direction,
           additionalIndicators: { [`${name}Context`]: { detected: true } },
           orderPlan: {
             qty: 1,
-            stopLossPrice: 90,
-            takeProfits: [{ rate: 1, price: 120 }],
+            stopLossPrice: direction === "LONG" ? 90 : 110,
+            takeProfits: [{ rate: 1, price: direction === "LONG" ? 120 : 80 }],
           },
         });
       };
@@ -178,6 +180,73 @@ const candle = {
 } as any;
 
 describe("TradingPatterns core", () => {
+  it.each<[TradingPatternName, Direction, number]>([
+    ["HeadAndShoulders", "SHORT", 0.5],
+    ["HeadAndShoulders", "LONG", 1],
+    ["Diamond", "SHORT", 1],
+    ["Flag", "SHORT", 1],
+    ["Gartley", "SHORT", 1],
+  ])(
+    "sizes %s %s with coefficient %s",
+    async (name, direction, expectedQty) => {
+      const { api } = makeStrategyApi();
+      const core = await createTradingPatternsCoreWithDefinitions([
+        makeDefinition({ name, code: name, events: [], direction }),
+      ])({
+        config: {
+          ...makeConfig([name]),
+          MAX_LOSS_VALUE: 1,
+          HEADSHOULDERS_SHORT_RISK_MULTIPLIER: 0.5,
+        },
+        data: [],
+        strategyApi: api,
+        indicatorsState,
+      });
+      await core(candle, candle);
+      expect(api.entry).toHaveBeenCalledWith(
+        expect.objectContaining({
+          direction,
+          orderPlan: {
+            qty: expectedQty,
+            stopLossPrice: direction === "LONG" ? 90 : 110,
+            takeProfits: [{ rate: 1, price: direction === "LONG" ? 120 : 80 }],
+          },
+        }),
+      );
+    },
+  );
+
+  it.each(["15", "60"] as const)(
+    "preserves the default HeadAndShoulders SHORT quantity on %s",
+    async (interval) => {
+      const { api } = makeStrategyApi();
+      const core = await createTradingPatternsCoreWithDefinitions([
+        makeDefinition({
+          name: "HeadAndShoulders",
+          code: "HS",
+          events: [],
+          direction: "SHORT",
+        }),
+      ])({
+        config: { ...makeConfig(["HeadAndShoulders"]), INTERVAL: interval },
+        data: [],
+        strategyApi: api,
+        indicatorsState,
+      });
+      await core(candle, candle);
+      expect(api.entry).toHaveBeenCalledWith(
+        expect.objectContaining({
+          direction: "SHORT",
+          orderPlan: {
+            qty: 1,
+            stopLossPrice: 110,
+            takeProfits: [{ rate: 1, price: 80 }],
+          },
+        }),
+      );
+    },
+  );
+
   it("uses configured priority rather than the injected catalog order", async () => {
     const events: string[] = [];
     const { api, committedTrades } = makeStrategyApi();

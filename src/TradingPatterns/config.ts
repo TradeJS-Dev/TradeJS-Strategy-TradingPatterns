@@ -37,6 +37,7 @@ export interface TradingPatternsConfig extends StrategyConfig {
   AI_ENABLED: boolean;
   AI_MODE: "gate" | "llm";
   MIN_AI_QUALITY: number;
+  HEADSHOULDERS_SHORT_RISK_MULTIPLIER: number;
   TRADING_PATTERNS_PRIORITY: TradingPatternName[];
   TRADING_PATTERNS: TradingPatternToggles;
   LONG: TradingPatternsSideConfig;
@@ -117,6 +118,7 @@ export const config: TradingPatternsConfig = {
   AI_ENABLED: patternDefaults.AI_ENABLED as boolean,
   AI_MODE: patternDefaults.AI_MODE as "gate" | "llm",
   MIN_AI_QUALITY: patternDefaults.MIN_AI_QUALITY as number,
+  HEADSHOULDERS_SHORT_RISK_MULTIPLIER: 1,
   TRADING_PATTERNS_PRIORITY: [...PATTERN_NAMES],
   TRADING_PATTERNS: createPatternToggles(),
   LONG: {
@@ -181,6 +183,16 @@ export const parseTradingPatternsConfig = (
   ) {
     issues.push(
       "TradingPatterns.TRADING_PATTERNS must enable at least one pattern",
+    );
+  }
+
+  if (
+    !Number.isFinite(parsed.HEADSHOULDERS_SHORT_RISK_MULTIPLIER) ||
+    parsed.HEADSHOULDERS_SHORT_RISK_MULTIPLIER <= 0 ||
+    parsed.HEADSHOULDERS_SHORT_RISK_MULTIPLIER > 1
+  ) {
+    issues.push(
+      "TradingPatterns.HEADSHOULDERS_SHORT_RISK_MULTIPLIER must be greater than 0 and at most 1",
     );
   }
 

@@ -86,6 +86,12 @@ Top-level `LONG.enable` and `SHORT.enable` are master switches. Their
 `minRiskRatio` values are optional common floors; the default floor is `0`, so
 each pattern's own directional threshold remains authoritative.
 
+Set `HEADSHOULDERS_SHORT_RISK_MULTIPLIER: 0.5` to halve the calculated
+quantity only for HeadAndShoulders SHORT entries. The default is `1`; valid
+values are greater than `0` and at most `1`. The multiplier preserves the
+original stop, targets, entry filters and exits. With `MAX_LOSS_VALUE: 1`,
+`0.5` targets a planned risk of 0.5 USDT for these entries.
+
 ## Development
 
 ```bash

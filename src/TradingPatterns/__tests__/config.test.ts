@@ -138,6 +138,27 @@ describe("TradingPatterns config", () => {
     ).toThrow("must enable at least one pattern");
   });
 
+  it("defaults to full HeadAndShoulders SHORT risk and accepts the half-risk opt-in", () => {
+    expect(
+      parseTradingPatternsConfig({}).HEADSHOULDERS_SHORT_RISK_MULTIPLIER,
+    ).toBe(1);
+    expect(
+      parseTradingPatternsConfig({ HEADSHOULDERS_SHORT_RISK_MULTIPLIER: 0.5 })
+        .HEADSHOULDERS_SHORT_RISK_MULTIPLIER,
+    ).toBe(0.5);
+  });
+
+  it.each([0, -0.5, 1.01, Infinity, NaN])(
+    "rejects an invalid HeadAndShoulders SHORT multiplier %s",
+    (multiplier) => {
+      expect(() =>
+        parseTradingPatternsConfig({
+          HEADSHOULDERS_SHORT_RISK_MULTIPLIER: multiplier,
+        }),
+      ).toThrow();
+    },
+  );
+
   it("rejects unknown fields", () => {
     expect(() =>
       parseTradingPatternsConfig({ UNKNOWN_STRATEGY_CONFIG_FIELD: true }),

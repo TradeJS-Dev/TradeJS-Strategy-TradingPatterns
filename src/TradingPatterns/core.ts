@@ -258,6 +258,16 @@ export const createTradingPatternsCoreWithDefinitions =
       const sourceEntry = selectedEntry.capture.entry;
       return strategyApi.entry({
         ...sourceEntry,
+        orderPlan:
+          selectedEntry.pattern.name === "HeadAndShoulders" &&
+          sourceEntry.direction === "SHORT"
+            ? {
+                ...sourceEntry.orderPlan,
+                qty:
+                  sourceEntry.orderPlan.qty *
+                  config.HEADSHOULDERS_SHORT_RISK_MULTIPLIER,
+              }
+            : sourceEntry.orderPlan,
         code: codeFor(selectedEntry.pattern, sourceEntry.code),
         additionalIndicators: {
           ...(sourceEntry.additionalIndicators ?? {}),

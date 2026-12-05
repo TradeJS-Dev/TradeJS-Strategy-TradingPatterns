@@ -1,0 +1,25 @@
+{
+  "schema": "tradejs-launch-report/v1",
+  "strategy": "TradingPatterns",
+  "candidate": "E · HeadAndShoulders SHORT quantity ×0.5",
+  "sourceSha256": "7ada0a78989c7c6a95550810881e5fc00480be60d81437f96b7ba87622f29697",
+  "researchRiskUsdt": 10,
+  "note": "Preliminary retrospective study on reused history; 180-day net PnL -3.08 USDT (16 target entries). The annual candidate retains 97.9% of production profit, with 45.6% lower M15 marked drawdown. Candidate HS SHORT target risk is 5 USDT at research MAX_LOSS_VALUE=10; production MAX_LOSS_VALUE stays 1 and target risk becomes 0.5 USDT. Other entries, gate E and exits unchanged. Prospective-only launch; no independent unseen validation.",
+  "period": {
+    "start": 1761609600000,
+    "end": 1793145600000
+  },
+  "metrics": {
+    "trades": 128,
+    "pnl": 261.9389725432213,
+    "maxDrawdown": 59.92742454423893,
+    "maxLossStreak": 7,
+    "profitFactor": 1.6319291611629405,
+    "winRatePercent": 53.125,
+    "maxDrawdownDurationDays": 65.67708333333333
+  },
+  "chart": {
+    "caption": "Research risk 10 USDT, HS SHORT candidate risk 5. Cumulative net PnL, realized drawdown and loss streak; reported maxDrawdown additionally includes open positions marked on M15 closes.",
+    "sha256": "3950b00ed9b92f9aceec1dd452826521b280194efff80dae45501417e975b4a2"
+  }
+}

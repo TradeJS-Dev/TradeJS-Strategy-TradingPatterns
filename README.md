@@ -12,7 +12,7 @@ candles to form covers more time at the longer interval.
 
 ## Grouped Flag shorts
 
-Set `GROUPED_FLAG_SHORT: true` with the hourly local AI gate to consider additional Flag shorts at 30% of the configured risk. At least two distinct symbols must qualify at the same close, BTC must have risen over the previous hour and more than 25% of the market must be up over the last 15 minutes. Hard rejections remain final. The option defaults to false.
+Set `GROUPED_FLAG_SHORT: true` with the hourly local AI gate to consider additional Flag shorts at 30% of the configured risk. At least two distinct symbols must qualify at the same close, BTC must have risen over the previous hour and more than 25% of the market must be up over the last 15 minutes. Hard rejections remain final. The option defaults to false. Use TradeJS `3.1.31-beta.365` or later for grouped entries. Stable `3.1.30` supports only the original mode.
 
 ## Included patterns
 

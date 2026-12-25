@@ -1073,7 +1073,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tradejs/core@npm:^3.1.31 || >=3.1.31-beta.365 <3.1.31":
+"@tradejs/core@npm:^3.1.30 || >=3.1.31-beta.365 <3.1.31":
   version: 3.1.31-beta.365
   resolution: "@tradejs/core@npm:3.1.31-beta.365"
   dependencies:
@@ -1144,13 +1144,13 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tradejs/strategy-trading-patterns@workspace:."
   dependencies:
-    "@tradejs/core": "npm:^3.1.31 || >=3.1.31-beta.365 <3.1.31"
+    "@tradejs/core": "npm:^3.1.30 || >=3.1.31-beta.365 <3.1.31"
     "@tradejs/strategy-diamond": "npm:^0.1.1"
     "@tradejs/strategy-flag": "npm:^0.1.6"
     "@tradejs/strategy-gartley": "npm:^0.1.1"
     "@tradejs/strategy-head-and-shoulders": "npm:^3.0.5"
     "@tradejs/strategy-kit": "npm:^3.0.5"
-    "@tradejs/types": "npm:^3.1.31 || >=3.1.31-beta.365 <3.1.31"
+    "@tradejs/types": "npm:^3.1.30 || >=3.1.31-beta.365 <3.1.31"
     "@types/jest": "npm:^29.5.14"
     jest: "npm:^29.7.0"
     prettier: "npm:^3.6.2"
@@ -1158,17 +1158,17 @@ __metadata:
     tsup: "npm:^8.5.1"
     typescript: "npm:^5.9.2"
   peerDependencies:
-    "@tradejs/core": ^3.1.31 || >=3.1.31-beta.365 <3.1.31
+    "@tradejs/core": ^3.1.30 || >=3.1.31-beta.365 <3.1.31
     "@tradejs/strategy-diamond": ^0.1.1
     "@tradejs/strategy-flag": ^0.1.6
     "@tradejs/strategy-gartley": ^0.1.1
     "@tradejs/strategy-head-and-shoulders": ^3.0.5
     "@tradejs/strategy-kit": ^3.0.5
-    "@tradejs/types": ^3.1.31 || >=3.1.31-beta.365 <3.1.31
+    "@tradejs/types": ^3.1.30 || >=3.1.31-beta.365 <3.1.31
   languageName: unknown
   linkType: soft
 
-"@tradejs/types@npm:^3.1.31 || >=3.1.31-beta.365 <3.1.31, @tradejs/types@npm:^3.1.31-beta.365":
+"@tradejs/types@npm:^3.1.30 || >=3.1.31-beta.365 <3.1.31, @tradejs/types@npm:^3.1.31-beta.365":
   version: 3.1.31-beta.365
   resolution: "@tradejs/types@npm:3.1.31-beta.365"
   checksum: 10c0/963716306ffb3f19bdbf79866394608801c6a52d36e82c79d63483966b4f1ffa9b3173ded468d898dc91237f19f033052ff14929e9591aea26817b1f642d1217

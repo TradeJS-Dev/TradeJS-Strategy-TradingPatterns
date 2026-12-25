@@ -10,6 +10,10 @@ Use `INTERVAL: "15"` for 15-minute candles or `"60"` for hourly candles.
 Hourly candles are the default. A pattern that takes the same number of
 candles to form covers more time at the longer interval.
 
+## Grouped Flag shorts
+
+Set `GROUPED_FLAG_SHORT: true` with the hourly local AI gate to consider additional Flag shorts at 30% of the configured risk. At least two distinct symbols must qualify at the same close, BTC must have risen over the previous hour and more than 25% of the market must be up over the last 15 minutes. Hard rejections remain final. The option defaults to false.
+
 ## Included patterns
 
 - [`Diamond`](https://tradejs.dev/marketplace/diamond)

@@ -1,0 +1,24 @@
+{
+  "schema": "tradejs-launch-report/v1",
+  "strategy": "TradingPatterns",
+  "candidate": "TradingPatterns G-base",
+  "sourceSha256": "8ede19a27e49a2bbf3e3a4c874c357fb81ef004cb75d09d9014d8380c1469321",
+  "researchRiskUsdt": 10,
+  "note": "Trading list replay with financing, fees and slippage. G-base adds soft-rejected Flag SHORT groups at 30% of base risk. The last 61 days were excluded. This rule was not tested alone in the later comparison.",
+  "period": {
+    "start": 1697673600000,
+    "end": 1792368000000
+  },
+  "metrics": {
+    "trades": 276,
+    "winRatePercent": 56.52,
+    "pnl": 497.06,
+    "profitFactor": 1.7154,
+    "maxDrawdown": 100.45,
+    "maxDrawdownDurationDays": 90.7
+  },
+  "chart": {
+    "caption": "TradingPatterns G-base on Bybit USDT perpetuals, historical trading list",
+    "sha256": "d4aad8528f218a8b25c4a38e03159997445e29a105e9afbb61589540d67a3d85"
+  }
+}

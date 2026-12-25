@@ -37,6 +37,7 @@ export interface TradingPatternsConfig extends StrategyConfig {
   AI_ENABLED: boolean;
   AI_MODE: "gate" | "llm";
   MIN_AI_QUALITY: number;
+  GROUPED_FLAG_SHORT: boolean;
   HEADSHOULDERS_SHORT_RISK_MULTIPLIER: number;
   TRADING_PATTERNS_PRIORITY: TradingPatternName[];
   TRADING_PATTERNS: TradingPatternToggles;
@@ -118,6 +119,7 @@ export const config: TradingPatternsConfig = {
   AI_ENABLED: patternDefaults.AI_ENABLED as boolean,
   AI_MODE: patternDefaults.AI_MODE as "gate" | "llm",
   MIN_AI_QUALITY: patternDefaults.MIN_AI_QUALITY as number,
+  GROUPED_FLAG_SHORT: false,
   HEADSHOULDERS_SHORT_RISK_MULTIPLIER: 1,
   TRADING_PATTERNS_PRIORITY: [...PATTERN_NAMES],
   TRADING_PATTERNS: createPatternToggles(),
@@ -174,6 +176,16 @@ export const parseTradingPatternsConfig = (
   const parsed = baseParseConfig(input);
   const issues = validatePriority(parsed.TRADING_PATTERNS_PRIORITY);
 
+  if (
+    parsed.GROUPED_FLAG_SHORT &&
+    (parsed.INTERVAL !== "60" ||
+      parsed.AI_ENABLED !== true ||
+      parsed.AI_MODE !== "gate")
+  ) {
+    issues.push(
+      "TradingPatterns.GROUPED_FLAG_SHORT requires an hourly local gate",
+    );
+  }
   if (parsed.INTERVAL !== "15" && parsed.INTERVAL !== "60") {
     issues.push("TradingPatterns.INTERVAL must be 15 (15m) or 60 (1h)");
   }
